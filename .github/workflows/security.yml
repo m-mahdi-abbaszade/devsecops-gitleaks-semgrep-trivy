@@ -1,0 +1,26 @@
+name: security-scan
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gitleaks (secrets)
+        run: docker run --rm -v $PWD:/repo zricethezav/gitleaks:latest detect --source /repo --no-git -v
+
+      - name: Semgrep (code)
+        run: docker run --rm -v $PWD:/src semgrep/semgrep semgrep scan --config auto --error /src
+
+      - name: Build image
+        run: docker build -t vuln-app .
+
+      - name: Trivy (dependencies and image)
+        run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 vuln-app
