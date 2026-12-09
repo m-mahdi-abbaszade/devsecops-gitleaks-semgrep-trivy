@@ -4,7 +4,7 @@
 
 ![security-scan](https://github.com/m-mahdi-abbaszade/devsecops-gitleaks-semgrep-trivy/actions/workflows/security.yml/badge.svg?branch=main)
 
-Video: (add link)
+Video: https://youtu.be/WlvPyF7cfkY?si=glkcU2IHACyOy8X7
 
 This demo shows three free security tools that run on every push and every pull request: Gitleaks finds secrets, Semgrep finds insecure code, and Trivy finds known CVEs in dependencies and in Docker images. The scans run in GitHub Actions, so a problem shows up in minutes, before the code is deployed. This is the "shift-left" idea: move the security checks left, close to the developer, and not to the end of the project.
 
