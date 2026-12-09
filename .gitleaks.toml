@@ -1,0 +1,11 @@
+# Gitleaks config.
+# It keeps the default rules, and allows one file:
+# scripts/setup-vuln-app.sh writes the demo app, so it must contain the fake token.
+# All other files are scanned as usual.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "The setup script must contain the fake demo token."
+paths = ['''scripts/setup-vuln-app\.sh$''']
