@@ -1,5 +1,7 @@
 > **Warning:** this branch is intentionally vulnerable. The `security-scan` workflow is expected to fail here. See the `main` branch for the fixed version.
 
+> **Warning:** this branch is intentionally vulnerable. The `security-scan` workflow is expected to fail here. See the `main` branch for the fixed version.
+
 # devsecops-gitleaks-semgrep-trivy
 
 ![security-scan](https://github.com/m-mahdi-abbaszade/devsecops-gitleaks-semgrep-trivy/actions/workflows/security.yml/badge.svg?branch=main)
