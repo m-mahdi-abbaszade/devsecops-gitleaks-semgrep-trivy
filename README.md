@@ -69,6 +69,8 @@ This repository has two branches:
 
 Both branches use the same workflow, `.github/workflows/security.yml`. Only the code changes.
 
+The file `.gitleaks.toml` allows one path only: `scripts/setup-vuln-app.sh`, because that script must contain the fake token to write the demo app. Every other file is still scanned. The default Gitleaks rules stay on.
+
 ## Important lesson
 
 Deleting a leaked secret from the code is not enough. The old commit still contains it, and anyone can read the history. The token stays valid until you revoke it in GitHub. Always revoke first, then clean the code.
